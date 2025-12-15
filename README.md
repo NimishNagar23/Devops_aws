@@ -1,247 +1,75 @@
-📘 DevOps & AWS Implementation Report
-(Tasks 1–10)
-1. Introduction
+# AWS Cloud Infrastructure Implementation ☁️
 
-This repository contains a detailed report and implementation records of the first ten DevOps and Cloud computing tasks completed as part of structured hands-on training.
-The objective of these tasks is to develop a strong foundational understanding of AWS Cloud services, DevOps practices, CI/CD automation, and application deployment strategies used in real-world production environments.
+This repository contains detailed implementation guides and configuration scripts for deploying robust, scalable cloud architectures on Amazon Web Services (AWS).
 
-Each task has been performed by following industry best practices, with proper documentation, version control using GitHub, and an emphasis on automation and scalability.
+## 🚀 Project Overview
 
-2. Objectives of the Project
+The goal of this project is to demonstrate a manual, deep-dive understanding of AWS core services by building a **3-Tier Web Architecture** and implementing **Advanced S3 Data Patterns** from scratch using the AWS Management Console.
 
-The primary objectives of completing these tasks are:
+## 🏗️ Architecture 1: 3-Tier Web Application
 
-To understand cloud infrastructure design using AWS
+A classic network architecture designed for security, scalability, and high availability.
 
-To gain hands-on experience with DevOps tools and workflows
+### **Layers:**
+1.  **Presentation Layer** 🌐:
+    *   **Application Load Balancer (ALB)** in Public Subnets.
+    *   Handles incoming internet traffic and offloads SSL.
+2.  **Application Layer** 💻:
+    *   **Amazon EC2** instances running Apache/PHP.
+    *   Hosted in secure subnets, processing business logic.
+3.  **Database Layer** 🗄️:
+    *   **Amazon RDS (MySQL)** in Private Subnets.
+    *   Isolated from the internet for maximum security.
 
-To learn CI/CD pipeline implementation using GitHub Actions
+### **Key Features Implemented:**
+*   **VPC Networking**: Custom CIDR, Public/Private Subnet partition.
+*   **Security Groups**: Least-privilege firewall rules for each tier.
+*   **Health Checks**: ALB configuration to monitor instance health.
 
-To deploy frontend and backend applications on AWS
+---
 
-To follow professional documentation and reporting standards
+## 💾 Architecture 2: Advanced S3 Patterns
 
-3. Tools and Technologies Used
+Implementation of secure, resilient, and event-driven storage solutions.
 
-Cloud Platform: Amazon Web Services (AWS)
+### **Capabilities:**
+*   **Static Website Hosting**:
+    *   hosting high-performance HTML/React endpoints directly on S3.
+    *   Cost-effective serverless frontend delivery.
+*   **Cross-Region Replication (CRR)**:
+    *   Automated disaster recovery strategy.
+    *   Syncing critical data from `us-east-1` (Source) to `eu-west-1` (DR Site).
+*   **Event-Driven Notifications**:
+    *   Integration with **Amazon SNS** to trigger email alerts on file uploads.
 
-Compute Services: EC2, ECS (Fargate)
+---
 
-Storage Services: Amazon S3
+## 📂 Repository Structure
 
-Networking: VPC, Load Balancer
+*   `3_tier_architecture_guide.md` - Step-by-step master guide for building the VPC, EC2, and RDS stack.
+*   `S3_Advanced_Guide.md` - Documentation for Static Hosting, Replication, and SNS.
+*   `index.html` - Sample frontend application for testing the S3 deployment.
 
-Security: IAM
+## 🛠️ Technologies Used
 
-CI/CD: GitHub Actions
+*   **Compute**: Amazon EC2, Application Load Balancer
+*   **Networking**: VPC, Subnets, Internet Gateway, Security Groups
+*   **Storage**: Amazon S3 (Versioning, Policies, Website Hosting)
+*   **Database**: Amazon RDS (MySQL)
+*   **Messaging**: Amazon SNS
+*   **Server**: Apache Web Server (httpd), PHP
 
-Build Tools: Maven
+## 📝 Usage
 
-Frameworks: Spring Boot, React
+Clone this repository and follow the guides in the root directory to replicate this architecture in your own AWS Free Tier account.
 
-Containerization: Docker
+```bash
+# Connect to your web server (Example)
+ssh -i your-key.pem ec2-user@your-ec2-ip
+```
 
-Version Control: Git & GitHub
+---
+*Built by Nimish - AWS Cloud Enthusiast*
 
-4. Task-wise Detailed Explanation
-✅ Task 1: Creation of 3-Tier Architecture on AWS
-Description
 
-A 3-tier architecture was designed and implemented using AWS services to represent a real-world scalable and secure application architecture.
 
-Services Used
-
-Amazon VPC
-
-EC2
-
-IAM
-
-RDS
-
-Application Load Balancer
-
-Implementation Summary
-
-A custom VPC was created with public and private subnets
-
-EC2 instances were deployed in the application layer
-
-RDS database was configured in the private subnet
-
-An Application Load Balancer was used to route traffic securely
-
-Outcome
-
-A fully functional 3-tier AWS architecture ensuring scalability, security, and fault tolerance.
-
-✅ Task 2: Static Website Hosting on Amazon S3
-Description
-
-A static website was hosted using Amazon S3, eliminating the need for a traditional web server.
-
-Implementation Summary
-
-S3 bucket was created
-
-Static website hosting was enabled
-
-Public access policy was configured
-
-Website was accessed using the S3 endpoint URL
-
-Outcome
-
-Successful deployment of a static website using serverless cloud storage.
-
-✅ Task 3: S3 Bucket Synchronization Across Regions
-Description
-
-Implemented synchronization between S3 buckets in different AWS regions for backup and disaster recovery.
-
-Implementation Summary
-
-Created source and destination S3 buckets
-
-Enabled versioning
-
-Used AWS CLI to sync data between buckets
-
-Outcome
-
-Cross-region data replication achieved successfully.
-
-✅ Task 4: S3 Bucket Actions Using Amazon SNS
-Description
-
-Configured event-driven notifications using Amazon SNS for S3 bucket operations.
-
-Implementation Summary
-
-Created SNS topic
-
-Subscribed email endpoint
-
-Configured S3 event notifications for object uploads
-
-Outcome
-
-Email alerts received whenever new objects were uploaded to the S3 bucket.
-
-✅ Task 5: CI/CD Pipeline for React Application Using GitHub Actions
-Description
-
-A CI pipeline was created for a React application using GitHub Actions.
-
-Implementation Summary
-
-React project pushed to GitHub
-
-Workflow file created using YAML
-
-Automated build process triggered on code push
-
-Outcome
-
-Continuous Integration successfully implemented for frontend application.
-
-✅ Task 6: GitHub Reusable Workflows
-Description
-
-Developed reusable GitHub workflows to standardize CI processes across multiple repositories.
-
-Implementation Summary
-
-Created centralized workflow configuration
-
-Invoked reusable workflow from multiple projects
-
-Outcome
-
-Improved maintainability and reduced workflow duplication.
-
-✅ Task 7: GitHub Composite Actions for React Applications
-Description
-
-Implemented composite GitHub actions to package multiple CI steps into reusable actions.
-
-Implementation Summary
-
-Created custom composite action
-
-Used across organization-level repositories
-
-Outcome
-
-Reusable and modular CI/CD logic achieved.
-
-✅ Task 8: Deployment of Maven Spring Boot Application on EC2
-Description
-
-A backend application developed using Spring Boot was deployed on AWS EC2.
-
-Implementation Summary
-
-EC2 instance launched
-
-Java and Maven installed
-
-Application built using Maven
-
-JAR file deployed and executed
-
-Outcome
-
-Spring Boot application successfully running on EC2 instance.
-
-✅ Task 9: CI/CD for Spring Boot Application Using GitHub Actions
-Description
-
-Automated deployment pipeline created for Spring Boot application using GitHub Actions.
-
-Implementation Summary
-
-CI pipeline for build and test
-
-Secure SSH-based deployment to EC2
-
-Automated redeployment on every push
-
-Outcome
-
-End-to-end automated backend deployment pipeline.
-
-✅ Task 10: Deployment of Spring Boot Application on ECS (Fargate)
-Description
-
-Deployed Spring Boot application using Docker and Amazon ECS Fargate, enabling serverless container management.
-
-Implementation Summary
-
-Dockerized Spring Boot application
-
-Pushed Docker image to Amazon ECR
-
-Deployed container using ECS Fargate
-
-Outcome
-
-Highly scalable and serverless container-based application deployment.
-
-5. Repository Structure
-├── Task-01-3-Tier-Architecture/
-├── Task-02-S3-Static-Website/
-├── Task-03-S3-Sync/
-├── Task-04-S3-SNS/
-├── Task-05-GitHub-Workflow-React/
-├── Task-06-Reusable-Workflows/
-├── Task-07-Composite-Actions/
-├── Task-08-SpringBoot-EC2/
-├── Task-09-CICD-SpringBoot/
-├── Task-10-ECS-Fargate/
-└── README.md
-
-6. Conclusion
-
-The completion of these first ten tasks provided hands-on exposure to cloud infrastructure, DevOps automation, CI/CD pipelines, and application deployment techniques.
-This work lays a strong foundation for advanced topics such as Terraform, Docker Compose, AWS SDK (Boto3), and monitoring solutions, which are covered in subsequent tasks.
